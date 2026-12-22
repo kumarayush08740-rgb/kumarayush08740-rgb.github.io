@@ -68,3 +68,9 @@ footer { border-top:2px dashed var(--line); padding:48px 0 64px; text-align:cent
 @keyframes wave { 0%,55%,100% { transform:rotate(0); } 10%,30% { transform:rotate(18deg); } 20%,40% { transform:rotate(-10deg); } }
 @keyframes marker { from { background-size:0 40%; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; } }
+
+#all-prs { margin-top:22px; }
+#all-prs summary { cursor:pointer; font-weight:600; }
+#all-prs ul { margin:12px 0 0 20px; }
+#all-prs li { margin-bottom:8px; }
+#all-prs span { color:var(--soft); font-size:.85rem; margin-left:8px; }

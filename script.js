@@ -24,3 +24,24 @@ fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`)
     if (cards.length) document.getElementById("repos").replaceChildren(...cards);
   })
   .catch(() => {});
+
+// Numbers and merged PRs are refreshed by a scheduled job in the profile repo.
+// If this request fails, the numbers already in the page stay.
+fetch(`https://raw.githubusercontent.com/${USER}/${USER}/main/data/stats.json`)
+  .then(res => (res.ok ? res.json() : Promise.reject(res.status)))
+  .then(stats => {
+    stats.updated = new Date(stats.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    document.querySelectorAll("[data-stat]").forEach(node => {
+      const value = stats[node.dataset.stat];
+      if (value !== undefined) node.textContent = value;
+    });
+    const box = document.getElementById("all-prs");
+    box.querySelector("summary").textContent = `All ${stats.prs.length} merged pull requests`;
+    box.querySelector("ul").replaceChildren(...stats.prs.map(pr => {
+      const item = el("li");
+      item.append(el("a", pr.title, { href: pr.url }), el("span", pr.repo));
+      return item;
+    }));
+    box.hidden = false;
+  })
+  .catch(() => {});

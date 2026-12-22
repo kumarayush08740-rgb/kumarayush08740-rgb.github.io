@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <nav class="wrap">
@@ -38,7 +38,7 @@
 
     <section id="work">
       <h2>Some things that got merged</h2>
-      <p>So far <mark>21 of my pull requests</mark> have been merged into projects that aren't mine, out of 32 I've raised across 23 repositories. Here are a few.</p>
+      <p>So far <mark><span data-stat="merged">21</span> of my pull requests</mark> have been merged into projects that aren't mine, out of <span data-stat="raised">32</span> I've raised across <span data-stat="repos">23</span> repositories. Here are a few.</p>
       <ul class="log">
         <li><a href="https://github.com/usekaneo/kaneo/pull/2422">Kaneo</a><p>Long translated labels were spilling out of the create-account button, so I made the text wrap.</p></li>
         <li><a href="https://github.com/RushB-fr/freekiosk/pull/495">FreeKiosk</a><p>Screensaver brightness was being ignored for web page and video screensavers. Now it applies.</p></li>
@@ -47,7 +47,8 @@
         <li><a href="https://github.com/SrivarsanK/Glide/pull/184">Glide</a><p>Taught its colour parser to read <code>display-p3</code> and <code>srgb-linear</code> colours.</p></li>
         <li><a href="https://github.com/TheVicky1/Pact_OS/pull/933">Pact_OS</a><p>Built the part that lets you save up and redeem streak freezes.</p></li>
       </ul>
-      <p class="aside">That work puts me <strong>#4 of 70</strong> in my batch (Batch B, score 249), with 102 contributions in the last 12 months.<br><small>From the upGrad OSS Portal, December 2026.</small></p>
+      <p class="aside">That work puts me <strong>#<span data-stat="rank">4</span> of <span data-stat="total">70</span></strong> in my batch (Batch <span data-stat="batch">B</span>, score <span data-stat="score">249</span>), with <span data-stat="contributions">102</span> contributions in the last 12 months.<br><small>From the <a href="https://upgrad-oss-portal.vercel.app/students/kumarayush08740-rgb">upGrad OSS Portal</a> (<a href="https://upgrad-oss-portal.vercel.app/leaderboard">leaderboard</a>), <span data-stat="updated">December 2026</span>.</small></p>
+      <details id="all-prs" hidden><summary></summary><ul></ul></details>
     </section>
 
     <section id="now">
@@ -71,6 +72,6 @@
     <p><a href="mailto:kumarayush08740@gmail.com">kumarayush08740@gmail.com</a></p>
     <p class="links"><a href="https://github.com/kumarayush08740-rgb">GitHub</a><a href="https://linkedin.com/in/ayush-kumar-a804393ba">LinkedIn</a><a href="https://www.instagram.com/ayush_singh_parmar1">Instagram</a></p>
   </footer>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
