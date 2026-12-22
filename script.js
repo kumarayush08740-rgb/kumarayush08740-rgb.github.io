@@ -15,11 +15,11 @@ fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`)
       .filter(r => !r.fork && r.size > 0 && !HIDE.includes(r.name))
       .slice(0, 6)
       .map(r => {
-        const card = el("article", "", { className: "card" });
-        const title = el("h3");
-        title.append(el("a", r.name, { href: r.html_url }));
-        card.append(title, el("p", [r.language, r.description].filter(Boolean).join(" · ")));
-        return card;
+        const item = el("li");
+        item.append(el("a", r.name, { href: r.html_url }));
+        const note = [r.language, r.description].filter(Boolean).join(" · ");
+        if (note) item.append(el("span", note));
+        return item;
       });
     if (cards.length) document.getElementById("repos").replaceChildren(...cards);
   })
